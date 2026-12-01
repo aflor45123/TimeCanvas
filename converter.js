@@ -46,7 +46,11 @@ const movementKeywords = [
     "Surrealism",
     "Renaissance",
     "Modernism",
+    "Baroque",
+    "Pointillism",
     "18th Century",
+    "Japanese (culture or style)",
+    "Chinese (culture or style)"
 ];
 
 const artistKeywords = [
@@ -56,6 +60,11 @@ const artistKeywords = [
     "Georgia O'Keeffe",
     "Pierre-Auguste Renoir",
     "Rembrandt van Rijn",
+    "Grant Wood",
+    "Katsushika Hokusai",
+    "Domenico Theotokópoulos, called El Greco",
+    "Gustave Caillebotte",
+    "Gustave Moreau"
 ];
 
 // Convert an individual artwork
@@ -215,20 +224,44 @@ async function fetchAllArtworks() {
 
     const artworkIds = keywordArtworks.map(artwork => artwork.id);
 
-    const params = new URLSearchParams({
-        ids: artworkIds.join(","),
-        fields: fields.join(",")
-    });
+    const batchSize = 20;
+    const allArtworks = [];
+    let apiConfig = null;
 
-    const response = await fetch(`${api_url}?${params}`);
+    for (let i = 0; i < artworkIds.length; i += batchSize) {
+        const batch = artworkIds.slice(i, i + batchSize);
 
-    if (!response.ok) {
-        throw new Error(
-            `API request failed: ${response.status}`
+        const params = new URLSearchParams({
+            ids: batch.join(","),
+            fields: fields.join(",")
+        });
+
+        const response = await fetch(`${api_url}?${params}`);
+
+        if (!response.ok) {
+            throw new Error(
+                `API request failed: ${response.status}`
+            );
+        }
+
+        const apiResponse = await response.json();
+
+        allArtworks.push(...apiResponse.data);
+
+        if (!apiConfig) {
+            apiConfig = apiResponse.config;
+        }
+
+        console.log(
+            `Retrieved batch ${Math.floor(i / batchSize) + 1}: ` +
+            `${apiResponse.data.length} artworks`
         );
     }
 
-    return await response.json();
+    return {
+        data: allArtworks,
+        config: apiConfig
+    };
 }
 
 async function downloadArtworkImages(artworks) {

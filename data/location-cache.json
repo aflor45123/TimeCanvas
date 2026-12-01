@@ -112,5 +112,23 @@
         "longitude": -3.2765753,
         "resolved_name": "United Kingdom",
         "precision": "country"
+    },
+    "flanders": {
+        "latitude": 51.0377778,
+        "longitude": 4.2405556,
+        "resolved_name": "Vlaanderen, België / Belgique / Belgien",
+        "precision": "state"
+    },
+    "loch vale": {
+        "latitude": 40.2896078,
+        "longitude": -105.6636634,
+        "resolved_name": "Loch Vale, Larimer County, Colorado, United States",
+        "precision": "gorge"
+    },
+    "china": {
+        "latitude": 34.5412252,
+        "longitude": 108.9237067,
+        "resolved_name": "中国",
+        "precision": "country"
     }
 }
