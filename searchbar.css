@@ -179,3 +179,199 @@
 .timecanvas-search-panel.is-collapsed .timecanvas-search-heading {
     display: none;
 }
+
+/* =========================================
+   Improved search instructions
+   ========================================= */
+
+   .timecanvas-search-help {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555555;
+}
+
+#timecanvasSortFilter {
+    width: 100%;
+    min-height: 36px;
+    background: white;
+    color: #243236;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   Active search and filter indicators
+   ========================================= */
+
+.timecanvas-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 3px 0;
+}
+
+.timecanvas-active-filters[hidden] {
+    display: none;
+}
+
+.timecanvas-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 9px;
+    border: 1px solid #abb7ba;
+    border-radius: 14px;
+    background: #e2ebed;
+    color: #243236;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.timecanvas-filter-chip:hover {
+    background: #c5dce5;
+}
+
+
+/* =========================================
+   Improved search result information
+   ========================================= */
+
+.timecanvas-result-text {
+    gap: 5px;
+}
+
+.timecanvas-result-text .timecanvas-result-movement {
+    color: #24543d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.timecanvas-result-button:hover {
+    background: #e2ebed;
+}
+
+
+/* =========================================
+   Clear empty search and filter feedback
+   ========================================= */
+
+.timecanvas-empty-state {
+    padding: 20px 12px;
+    margin: 5px 0;
+    border: 1px solid #d5dfe1;
+    border-radius: 8px;
+    background: white;
+    text-align: center;
+    color: #243236;
+}
+
+.timecanvas-empty-state h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #243236;
+}
+
+.timecanvas-empty-state p {
+    margin: 0 0 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #555555;
+}
+
+
+/* =========================================
+   Empty state recovery buttons
+   ========================================= */
+
+.timecanvas-empty-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.timecanvas-empty-button {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #24543d;
+    border-radius: 5px;
+    background: #24543d;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.timecanvas-empty-button:hover {
+    background: #173b2a;
+}
+
+.timecanvas-empty-button.secondary {
+    background: white;
+    color: #243236;
+    border-color: #abb7ba;
+}
+
+.timecanvas-empty-button.secondary:hover {
+    background: #e2ebed;
+}
+
+
+/* =========================================
+   Keyboard accessibility
+   ========================================= */
+
+.timecanvas-filter-chip:focus-visible,
+.timecanvas-empty-button:focus-visible,
+#timecanvasSortFilter:focus-visible {
+    outline: 3px solid #e7b83c;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   Search results scrolling
+   ========================================= */
+
+.timecanvas-search-results {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 100px;
+    max-height: 32vh;
+}
+
+.timecanvas-search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.timecanvas-search-results::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.timecanvas-search-results::-webkit-scrollbar-thumb {
+    background: #abb7ba;
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   Responsive layout
+   ========================================= */
+
+@media (max-width: 680px) {
+    .timecanvas-search-help {
+        font-size: 11px;
+    }
+
+    .timecanvas-search-results {
+        max-height: 28vh;
+    }
+
+    .timecanvas-empty-state {
+        padding: 15px 10px;
+    }
+}
