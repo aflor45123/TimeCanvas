@@ -27,7 +27,7 @@ fetch("./world-countries.geojson")
   .then(countries => {
     L.geoJSON(countries, {
       style: {
-        color: "#797979",
+        color: "#a6a6a6",
         weight: 1,
         fillColor: "#ffffff",
         fillOpacity: 1
