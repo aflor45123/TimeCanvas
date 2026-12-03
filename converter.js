@@ -64,7 +64,20 @@ const artistKeywords = [
     "Katsushika Hokusai",
     "Domenico Theotokópoulos, called El Greco",
     "Gustave Caillebotte",
-    "Gustave Moreau"
+    "Gustave Moreau",
+    "Giovanni di Paolo",
+    "Carl Blechen",
+    "Joseph Mallord William Turner",
+    "Edvard Munch",
+    "Diego Rivera",
+    "Thomas Cole",
+    "Meindert Hobbema",
+    "José Clemente Orozco",
+    "Bernat Martorell",
+    "Paul Cezanne",
+    "Peter Paul Rubens",
+    "Frederic Remington",
+    "Martin Johnson Heade"
 ];
 
 // Convert an individual artwork

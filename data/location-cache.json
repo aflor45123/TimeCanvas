@@ -130,5 +130,47 @@
         "longitude": 108.9237067,
         "resolved_name": "中国",
         "precision": "country"
+    },
+    "germany": {
+        "latitude": 51.1638175,
+        "longitude": 10.4478313,
+        "resolved_name": "Deutschland",
+        "precision": "country"
+    },
+    "england": {
+        "latitude": 52.5310214,
+        "longitude": -1.2649062,
+        "resolved_name": "England, United Kingdom",
+        "precision": "state"
+    },
+    "mexico": {
+        "latitude": 23.6585116,
+        "longitude": -102.0077097,
+        "resolved_name": "México",
+        "precision": "country"
+    },
+    "niagara falls": {
+        "latitude": 43.084841,
+        "longitude": -79.0701786,
+        "resolved_name": "Niagara Falls, Hurricane Platform, City of Niagara Falls, Niagara County, New York, 14302, United States",
+        "precision": "waterway"
+    },
+    "new england": {
+        "latitude": 44.2057083,
+        "longitude": -70.7537839,
+        "resolved_name": "New England, United States",
+        "precision": "region"
+    },
+    "new york": {
+        "latitude": 40.7127281,
+        "longitude": -74.0060152,
+        "resolved_name": "New York, United States",
+        "precision": "city"
+    },
+    "york harbor": {
+        "latitude": 49.0625292,
+        "longitude": -58.3805218,
+        "resolved_name": "York Harbour, Newfoundland, Newfoundland and Labrador, A0L 1L0, Canada",
+        "precision": "town"
     }
 }
