@@ -14,6 +14,46 @@ const map = L.map("map", {
 
 map.zoomControl.setPosition("topright");
 map.setMinZoom(map.getZoom());
+// Reset map to the original world view
+const ResetMapControl = L.Control.extend({
+  options: {
+    position: "topright"
+  },
+
+  onAdd: function () {
+    const container = L.DomUtil.create(
+      "div",
+      "leaflet-bar reset-map-control"
+    );
+
+    const button = L.DomUtil.create(
+      "button",
+      "reset-map-button",
+      container
+    );
+
+    button.type = "button";
+    button.innerHTML = "&#8962;";
+    button.title = "Reset Map View";
+    button.setAttribute("aria-label", "Reset Map View");
+
+    L.DomEvent.disableClickPropagation(container);
+    L.DomEvent.disableScrollPropagation(container);
+
+    L.DomEvent.on(button, "click", function (event) {
+      L.DomEvent.stop(event);
+
+      map.closePopup();
+      map.fitBounds(worldBounds, {
+        animate: true
+      });
+    });
+
+    return container;
+  }
+});
+
+map.addControl(new ResetMapControl());
 
 // Load country boundaries.
 fetch("./world-countries.geojson")
